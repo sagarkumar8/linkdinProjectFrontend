@@ -16,6 +16,7 @@ import UserRoutWrapper from './component/UserRoutWrapper';
 
 
 const baseUrl = process.env.REACT_APP_BASE_URL;
+console.log("BASE URL:", baseUrl);
 
 
 //  SABSE ZAROORI: Axios ko har request me cookies handle karne ki permission dein

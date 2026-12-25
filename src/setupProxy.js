@@ -30,7 +30,7 @@ const { createProxyMiddleware } = require("http-proxy-middleware");
 module.exports = function (app) {
     app.use(
         createProxyMiddleware({
-            target: "http://13.232.89.218:8080",
+            target: "http://13.127.38.8:8080",
             changeOrigin: true,
             pathFilter: [
             "/auth/**",
