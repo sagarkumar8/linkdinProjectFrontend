@@ -9,6 +9,10 @@ import { useState } from "react";
 import axios from "axios";
 import Comment from "./Comment";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+
+const baseUrl = process.env.REACT_APP_BASE_URL;
+
 
 const Post = (props)=>{
 
@@ -20,7 +24,7 @@ const Post = (props)=>{
      const [page, setPage] = useState(0);
      const [isLastPage, setIsLastPage] = useState(false);
 
-
+     
      
 
     
@@ -44,7 +48,7 @@ const Post = (props)=>{
 
     {
         try {
-            const commentResponce = await axios.get(`http://localhost:8080/comment/${postId}/${page}`);
+            const commentResponce = await axios.get(`${baseUrl}/comment/${postId}/${page}`);
             console.log(commentResponce.data)
             setCommentContent("");
             const newData = commentResponce.data.content;
@@ -79,7 +83,7 @@ const Post = (props)=>{
 async function commentSubmit(e)
 {  e.preventDefault();
    try {
-    const commentResponce = await axios.post(`http://localhost:8080/comment`,{postId:props.postData.id,commentContent:commentContent});
+    const commentResponce = await axios.post(`${baseUrl}/comment`,{postId:props.postData.id,commentContent:commentContent});
     console.log(commentResponce.data)
     setCommentList((prev) => [commentResponce.data, ...prev]);
     setCommentContent("");
@@ -105,11 +109,11 @@ async function commentSubmit(e)
                 
                 console.log("liked")
                 
-               await axios.post(`http://localhost:8080/posts/likes/${props.postData.id}`);
+               await axios.post(`${baseUrl}/posts/likes/${props.postData.id}`);
                 console.log("Post liked successfully");
             } else {
                 console.log("unlike")
-                await axios.delete(`http://localhost:8080/posts/likes/${props.postData.id}`);
+                await axios.delete(`${baseUrl}/posts/likes/${props.postData.id}`);
                 
             }
            } catch (error) {
@@ -122,15 +126,22 @@ async function commentSubmit(e)
     return (
     <div className="border-2 rounded-md shadow-md bg-white ">
 
-        <div className=" flex  gap-2 p-3 ">
-                        <div className="h-[50px] w-[50px] border-2 rounded-full">
-                            <img src={props.user.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full "></img>
-                        </div>
-                        <div>
-                            <span className="text-xl font-semibold "> {props.user?.name}</span>
-                            <p className=" leading-none text-sm text-gray-500"> {props.user?.headline} </p>
-                        </div>
-        </div>
+        <Link to={`user/${props.user?.slugPublicId}`}>
+           
+            <div className="  gap-2  inline-flex p-3">
+                            <div className="h-[50px] w-[50px] border-2 rounded-full ">
+                                <img src={props.user.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full "></img>
+                            </div>
+                            <div className="  w-[70%]" >
+                                <span className="text-xl font-semibold "> {props.user?.name}</span>
+                                <p className=" leading-none text-sm text-gray-500"> {props.user?.headline}  </p>
+                            </div>
+            </div>
+            
+        
+        </Link>
+
+        
 
 
 

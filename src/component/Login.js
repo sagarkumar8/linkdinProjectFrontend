@@ -7,6 +7,8 @@ import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 
+const baseUrl = process.env.REACT_APP_BASE_URL;
+
 function Login (props)
     {
         const [loginData,setLoginData]=useState({email:"",password:""})
@@ -43,7 +45,7 @@ function Login (props)
                             const authorizationCode = authResult.code;
                             console.log("Google Auth Code Received:");
 
-                            const response = await axios.get(`http://localhost:8080/api/auth/google/callback`, {
+                            const response = await axios.get(`${baseUrl}/api/auth/google/callback`, {
                             params: { code: authorizationCode }
                             });
                             console.log("Backend Response:", response.data);

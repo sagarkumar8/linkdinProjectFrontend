@@ -2,6 +2,8 @@ import axios from "axios"
 import React from "react"
 import { useState } from "react";
 
+const baseUrl = process.env.REACT_APP_BASE_URL;
+
 const Connections = (props)=>{
 
 const [isRequested, setIsRequested] = useState(props.person.isRequested || false);
@@ -9,7 +11,7 @@ const [isRequested, setIsRequested] = useState(props.person.isRequested || false
  async function sendRequest(slugPublicId)
  {    
    
-     try{  const response= await axios.post(`http://localhost:8080/connection/request/${slugPublicId}`)
+     try{  const response= await axios.post(`${baseUrl}/connection/request/${slugPublicId}`)
       console.log(response);
       setIsRequested(true)
      }catch(error)

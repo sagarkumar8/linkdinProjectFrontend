@@ -1,9 +1,13 @@
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import { useEffect } from "react";
-import "./profile.css"
+
 import defaultCover from "../constence/default-cover.png"
 import profileImage from "../constence/images.jpeg"
 import { MdEdit } from "react-icons/md";
+import { MdOutlineEmail } from "react-icons/md";
+import { FaPhoneAlt } from "react-icons/fa";
+import { FaLinkedin } from "react-icons/fa6";
+import { RxCross2 } from "react-icons/rx";
 
 
 function Profile(props){
@@ -29,6 +33,55 @@ function Profile(props){
         }
     )
     const[isEditing,setIsEditing]=useState(false);
+    const [contactInfo,setContectInFo]=useState(false)
+
+    const editRef=useRef(null)
+    const contactRef = useRef(null)
+
+
+    useEffect(()=>{
+        const handleClickOutside = (event) => {
+                if (editRef.current && !editRef.current.contains(event.target)) {
+                    setIsEditing(false); }
+                 }
+                 if (isEditing) {
+                   document.addEventListener("mousedown", handleClickOutside);
+                  }
+                  return () => {
+                document.removeEventListener("mousedown", handleClickOutside);
+                 };
+
+    },[isEditing])
+
+     useEffect(()=>{
+        const handleClickOutside = (event) => {
+                if (contactRef.current && !contactRef.current.contains(event.target)) {
+                    setContectInFo(false); }
+                 }
+                 if (contactInfo) {
+                   document.addEventListener("mousedown", handleClickOutside);
+                  }
+                  return () => {
+                document.removeEventListener("mousedown", handleClickOutside);
+                 };
+
+    },[contactInfo])
+
+    useEffect(() => {
+    if (contactInfo) {
+        // Scroll lock karo
+        document.body.style.overflow = "hidden";
+    } else {
+        // Scroll wapas chalu karo
+        document.body.style.overflow = "unset";
+    }
+
+    // Cleanup: Agar component beech me hi band ho jaye toh scroll lock na reh jaye
+    return () => {
+        document.body.style.overflow = "unset";
+    };
+    }, [contactInfo]);
+
 
 
 
@@ -92,36 +145,39 @@ function Profile(props){
         return <div><span class="loader"></span></div>;
     }
    
-console.log(isEditing)
-console.log(props)
 return (
     <div>
-        <div className="relative w-full border-2 rounded-md shadow-md bg-white">
+        <div className="relative w-full  rounded-md shadow-md bg-white">
             <div className="h-[12rem] w-full border-2">
                <img src={props.user.conerPhotoUrl || defaultCover} className="h-full w-full object-cover "></img>
             </div>
-            <div className="profile-image bg-gray-50">
+            <div className="profile-image w-[170px] absolute bottom-[160px] left-5  rounded-full bg-gray-50">
                 <img src={props.user.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full p-1"></img>
 
             </div>
-            <div className="h-[6rem] relative">
+            <div className="h-[6rem]  flex justify-end items-center ">
 
-                <button className=" edit-profile text-3xl  p-2 rounded-full hover:bg-gray-200" onClick={()=>{setIsEditing(true)}}><MdEdit /></button>
+                <button className=" edit-profile text-3xl mr-5 p-2 rounded-full hover:bg-gray-200" onClick={()=>{setIsEditing(true)}}><MdEdit /></button>
                  
              { isEditing ? 
 
-             (  <div className="form-wrapper">
-                 <div className="edit-form-container border-2">  
-                    <div className="flex ">
-                        <h1 className="text-2xl border-b-2  shadow-sm font-bold ">Edit Intro</h1>
-                        <button type="button" className="border-2" onClick={()=>setIsEditing(false)}>cross</button>
+             ( <div className=" flex justify-center items-center fixed inset-0 bg-black/40 backdrop-blur-sm">
+                 <div className=" h-[70%] w-[60%] overflow-auto absolute bg-white rounded-lg scroll- " ref={editRef} >
+                 <div className=" flex  flex-col gap-3 w-full ">  
+                    
+                        <div className="flex justify-between   w-full sticky top-0 px-4 py-3 shadow-md bg-white ">
+                        <h1 className=" text-xl font-bold  ">Edit Intro</h1>
+                        <button type="button" className="text-2xl font-bold " onClick={()=>setIsEditing(false)}><RxCross2 /></button>
+
+                    
 
                     </div>
                     
-                <form className="edit-form mt-3" onSubmit={submitHandler}>
+                    
+                <form className=" flex flex-col gap-2 px-4" onSubmit={submitHandler}>
 
-                    <h3 className="form-section">Basic info</h3>
-                    <label htmlFor="username" className="form-label">name</label>
+                    <h3 className="text-xl font-bold text-gray-700">Basic info</h3>
+                    <label htmlFor="username" >Name</label>
                     <input 
                        type="text"  
                         className="form-input"
@@ -132,21 +188,20 @@ return (
                          
                      ></input>
 
-                     <label htmlFor="headlineid" className="form-label">Headline</label>
+                     <label htmlFor="headlineid" >Headline</label>
                      <textarea
-                     className="text-area-input"
+                     className=" border-2 block w-full"
                      id="headlineid"
                      name="headline"
                      placeholder="headline...."
                      value={editProfileData.headline}
                      onChange={changeHandler}
    
-
                      ></textarea>
 
                      <label htmlFor="aboutid" className="form-label">about</label>
                      <textarea
-                     className="text-area-input"
+                     className="block border-2 w-full"
                      id="aboutid"
                      name="about"
                      placeholder="about...."
@@ -158,7 +213,7 @@ return (
                    
 
                     <p className="form-label">Gender</p>
-                    <div className="gender-section">
+                    <div className="flex gap-5 text-sm font-bold text-gray-600">
                     
                     <label htmlFor="maleid" className="form-label">Male</label>
                     <input type="radio"
@@ -186,21 +241,25 @@ return (
                     ></input>
 
                    </div>
+                     
+                     <div className="flex justify-start items-center gap-5">
+                        <label htmlFor="dob" className="form-label">Date of Birth</label>
+                        <input type="date"
+                        className=" border-2 text-sm"
+                        name="dateOfBirth"
+                        id="dob"
+                        onChange={changeHandler}
+                        value={editProfileData.dateOfBirth}
+                        
+                        ></input>
 
+                     </div>
 
-                     <label htmlFor="dob" className="form-label">Date Of Birth</label>
-                    <input type="date"
-                       className="form-date-input"
-                       name="dateOfBirth"
-                       id="dob"
-                       onChange={changeHandler}
-                       value={editProfileData.dateOfBirth}
-                       
-                    ></input>
+                    
 
-                    <h3 className="form-section">Contact info</h3>
+                    <h3 className="text-xl font-bold text-gray-600">Contact info</h3>
 
-                     <label htmlFor="useremail" className="form-label">email</label>
+                     <label htmlFor="useremail" className="form-label">Email</label>
                     <input 
                         type="text"  
                         className="form-input"
@@ -225,7 +284,7 @@ return (
                        
                     ></input>
 
-                    <h3 className="form-section">Address</h3>
+                    <h3 className="text-xl font-bold text-gray-600">Address</h3>
 
                      <label htmlFor="streetid" className="form-label">street</label>
                      <input type="text" 
@@ -282,9 +341,9 @@ return (
                             
                         ></input>
 
-                        <div className="edit-form-submit">
+                        <div className=" flex justify-end p-4 ">
                              <button type="submit"
-                             className="edit-form-submit-btn"
+                             className="blue-btn"
                         
                            >Save</button>
                          </div>
@@ -293,6 +352,7 @@ return (
 
                 </form>
                </div> 
+            </div>
             </div>
                ) :(
                 <div> </div>
@@ -304,14 +364,54 @@ return (
              
 
             </div>
-            <div className="about-profile">
+            <div className=" flex  flex-col gap-1 p-5">
 
-                    <h2 className="profile-name">{props.user.name}</h2>
-                    <h3 className="headline">{props.user.headline} </h3>
-                    <h2 className="about">{props.user.about} </h2>
-                    <div className="info">
+                    <h2 className="text-2xl font-bold">{props.user.name}</h2>
+                    <div className=" flex flex-col gap-0"> 
+                        <h3 className="">{props.user.headline} </h3>
+                        <h2 className="about">{props.user.about} this is abput </h2>
+                    </div>
+                  
+                    <div className="flex gap-5">
                         <p className=" text-gray-500">{props.user?.address?.city} {props.user.address?.state}</p>
-                        <a className="contact-info">Contact info</a>
+                        <button type="button" onClick={()=>{setContectInFo(true)}} className="text-sm font-bold text-blue-600">Contact info </button>
+                        {
+                            contactInfo && (
+                                <div className="fixed inset-0 flex justify-center items-center bg-black/40 backdrop-blur-sm z-40">
+                                <div ref={contactRef} className=" flex flex-col gap-4 bg-white top-0 z-40 rounded-lg shadow-md h-[50%] w-[50%]"> 
+                                
+                                    <div className="flex justify-between items-center px-5 py-3 border-b-2 ">
+                                        <div className=" text-xl font-bold text-gray-800">Contact info</div>
+                                        <button onClick={()=>{setContectInFo(false)}} type="button" className="text-2xl font-bold "><RxCross2 /></button>
+                                        
+                                    </div>
+                                    <div>
+                                        <div className="flex gap-2 justify-start items-center px-5">
+                                            <span className="text-2xl"><FaLinkedin /></span>
+                                            <h3 className="text-base font-bold text-gray-800">Your profile</h3>
+                                        </div>
+                                        <div className="text-base px-[55px]">linkedin.com/in/sagar-kumar-221a50361</div>
+                                    </div>
+                                    <div>
+                                          <div className="flex gap-2 justify-start items-center px-5">
+                                            <span className="text-2xl"><MdOutlineEmail /></span>
+                                            <h3 className="text-base font-bold text-gray-800">Email</h3>
+                                        </div>
+                                        <div className="text-base px-[55px]">{props.user.profileEmail}</div>
+                                    </div>
+                                    <div>
+                                        <div className="flex gap-2 justify-start items-center px-5">
+                                            <span className="text-xl"><FaPhoneAlt /></span>
+                                            <h3 className="text-base font-bold text-gray-800">Phone no</h3>
+                                        </div>
+                                        <div className="text-base px-[55px]">{props.user.phoneNumber}</div>
+                                    </div>
+                                    
+    
+                                </div>
+                              </div>  
+                            )
+                        }
 
                     </div>
                 

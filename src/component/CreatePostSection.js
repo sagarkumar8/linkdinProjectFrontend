@@ -1,7 +1,9 @@
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import { GiHomeGarage } from "react-icons/gi";
 import { Form } from "react-router-dom";
 import { RxCross2 } from "react-icons/rx";
+import { useEffect } from "react";
+
 
 
 
@@ -12,6 +14,40 @@ const CreatePostSection = (props)=>{
     const [postFile, setPostFile] = useState(null);
 
     const [createPost,setCreatePost]=useState(false)
+
+    const postRef=useRef(null)
+
+
+        useEffect(()=>{
+            const handleClickOutside = (event) => {
+                    if (postRef.current && !postRef.current.contains(event.target)) {
+                        setCreatePost(false); }
+                     }
+                     if (createPost) {
+                       document.addEventListener("mousedown", handleClickOutside);
+                      }
+                      return () => {
+                    document.removeEventListener("mousedown", handleClickOutside);
+                     };
+    
+        },[createPost])
+
+         useEffect(() => {
+            if (createPost) {
+                // Scroll lock karo
+                document.body.style.overflow = "hidden";
+            } else {
+                // Scroll wapas chalu karo
+                document.body.style.overflow = "unset";
+            }
+        
+            // Cleanup: Agar component beech me hi band ho jaye toh scroll lock na reh jaye
+            return () => {
+                document.body.style.overflow = "unset";
+            };
+            }, [createPost]);
+        
+    
 
 
     
@@ -45,13 +81,14 @@ const CreatePostSection = (props)=>{
 
     
     return (
-        <div className="p-4 relative border-2 shadow-md rounded-md bg-white">
+        <div className="p-4  border-2  shadow-md rounded-md bg-white">
             <div className="flex justify-between ">
                 <h3 className="text-xl font-bold text">Activity</h3>
                 <button type="button" className="blue-btn" onClick={()=>{setCreatePost(true)}}>Create a post</button>
                 { createPost &&
-                    
-                    <div className="absolute top-[-300px]  min-w-full h-[400px] bg-white p-2 z-10 border-2 rounded-md shadow-lg">
+
+                    (<div className="fixed  inset-0 flex justify-center items-center  bg-black/40 backdrop-blur-sm  ">    
+                    <div ref={postRef} className="top-[-300px]   h-[50%] w-[50%] bg-white p-2 z-10  rounded-md shadow-lg">
 
                         <div className="w-full flex justify-end">
                         <button type="button" 
@@ -85,9 +122,9 @@ const CreatePostSection = (props)=>{
                             
                         </form>
                     </div>
-                
+                </div>
               
-                
+                )
                
 
                 }

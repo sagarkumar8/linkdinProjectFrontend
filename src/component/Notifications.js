@@ -5,6 +5,8 @@ import { useState } from "react";
 import axios from "axios";
 import { useEffect } from "react";
 
+const baseUrl = process.env.REACT_APP_BASE_URL;
+
 const Notifications = ()=>{
 
          const [notifications, setnotifications] = useState(null);
@@ -14,7 +16,7 @@ const Notifications = ()=>{
 
      async function loadSuggestion(pageNumber) {
         try {
-            const response = await axios.get(`http://localhost:8080/notifications?page=${pageNumber}`);
+            const response = await axios.get(`${baseUrl}/notifications?page=${pageNumber}`);
             console.log("Suggestions Data:", response.data);
             
             const newData = response.data.content;
@@ -48,13 +50,13 @@ const Notifications = ()=>{
 
 
 
-    return <div className="w-full  flex justify-center  items-center mt-[80px]">
+    return <div className="w-full  flex justify-center   items-center mt-[80px]">
 
         <div className="flex gap-5 items-start justify-center   ">
             <div className="border-2 w-[225px] h-[250px] rounded-md shadow-md">
               
             </div>
-            <div className=" w-[600px] border-2 flex flex-col items-center rounded-md">
+            <div className=" w-[600px] border-2 flex flex-col items-center bg-white rounded-md">
                      
                 {    notifications===null ?<div className="custom-loader"></div> : notifications.length > 0 ? 
                   <div>  {

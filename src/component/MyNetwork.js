@@ -5,6 +5,8 @@ import axios from "axios";
 import { useEffect } from "react";
 import Request from "./Request";
 
+const baseUrl = process.env.REACT_APP_BASE_URL;
+
 
 function MyNetwork()
 { 
@@ -21,7 +23,7 @@ function MyNetwork()
 
      async function loadSuggestion(pageNumber) {
         try {
-            const response = await axios.get(`http://localhost:8080/connection/suggestions?page=${pageNumber}`);
+            const response = await axios.get(`${baseUrl}/connection/suggestions?page=${pageNumber}`);
             console.log("Suggestions Data:", response.data);
             
             const newData = response.data.content;
@@ -44,7 +46,7 @@ function MyNetwork()
 
      async function fetchReceivedRequests(pageNumber) {
          try {
-             const response = await axios.get( `http://localhost:8080/connection/requests/received?page=${pageNumber}`);
+             const response = await axios.get( `${baseUrl}/connection/requests/received?page=${pageNumber}`);
             
              const newData = response.data.content;
              console.log("responce",response)
@@ -64,7 +66,7 @@ function MyNetwork()
 
      async function handleAcceptRequest(slug) {
          try {
-             await axios.post(`http://localhost:8080/connection/accept/${slug}`);
+             await axios.post(`${baseUrl}/connection/accept/${slug}`);
              
 
              setRequests((prev) => prev.filter((item) => item.slugPublicId !== slug));
@@ -76,7 +78,7 @@ function MyNetwork()
 
      async function handleRejectRequest(slug) {
          try {
-             await axios.post(`http://localhost:8080/connection/reject/${slug}`);
+             await axios.post(`${baseUrl}/connection/reject/${slug}`);
              
              
              setRequests((prev) => prev.filter((item) => item.slugPublicId !== slug));

@@ -12,7 +12,7 @@ root.render(
 
  
   <BrowserRouter>
-  <GoogleOAuthProvider clientId='596790888405-891sgthjifri3kn6fei3hg3lqdit7f2b.apps.googleusercontent.com'>
+  <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}>
     <App />
   </GoogleOAuthProvider>
    

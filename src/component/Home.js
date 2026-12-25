@@ -4,6 +4,9 @@ import axios from "axios";
 import { useEffect } from "react";
 import Post from "./Post";
 import SideProfile from "./Sideprofile";
+
+const baseUrl = process.env.REACT_APP_BASE_URL;
+
 const Home = (props)=>{
 
 
@@ -15,7 +18,7 @@ const Home = (props)=>{
 
      async function homePostfeed(pageNumber) {
         try {
-            const response = await axios.get(`http://localhost:8080/posts/core/feed?page=${pageNumber}`);
+            const response = await axios.get(`${baseUrl}/posts/core/feed?page=${pageNumber}`);
             console.log("Suggestions Data:", response.data);
             
             const newData = response.data.content;
@@ -37,7 +40,7 @@ const Home = (props)=>{
                   homePostfeed(page);
                    }, [page]);
      
-                   console.log("home post",homePost)
+         console.log("home post",homePost)
              
            const handleViewMore = () => {
              setPage((prevPage) => prevPage + 1);
@@ -71,8 +74,8 @@ const Home = (props)=>{
                <div className="w-full flex flex-col gap-5 ">
 
                         {   homePost.map((post)=>{ let user;
-                                                    {    post.creatorName==="SELF"? user={name:props.user.name,headline:props.user.headline,profilePictureUrl:props.user.profilePictureUrl }:
-                                                        user={name:post.creatorName,headline:post.creatorHeadLine,profilePictureUrl:post.creatorProfilePictureUrl}
+                                                    {    post.creatorName==="SELF"? user={name:props.user.name,headline:props.user.headline,profilePictureUrl:props.user.profilePictureUrl,slugPublicId:props.user.slugPublicId }:
+                                                        user={name:post.creatorName,headline:post.creatorHeadline,profilePictureUrl:post.creatorProfilePictureUrl,slugPublicId:post.creatorPublicId}
                                                     }
                                                     const   postData={content:post.content,postFileUrl:post.postFileUrl,id:post.id ,postLikedByMe:post.postLikedByMe}
                                                     return <Post user={user} postData={postData}></Post>

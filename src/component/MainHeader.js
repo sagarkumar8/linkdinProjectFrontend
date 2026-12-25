@@ -18,7 +18,7 @@ function MainHeader(props) {
  
   return (
     <div className="w-full  ">
-      <div className='w-full flex justify-center shadow-md bg-white fixed z-50'>
+      <div className='w-full flex justify-center shadow-md bg-white fixed z-40'>
     
       <nav className=" flex justify-between h-[60px] w-[95%]    items-center  ">
         

@@ -13,6 +13,11 @@ import { useEffect } from 'react';
 import axios from 'axios'
 import MyNetwork from './component/MyNetwork';
 import Notifications from './component/Notifications';
+import SearchUser from './component/SearchUser';
+import UserRoutWrapper from './component/UserRoutWrapper';
+
+
+const baseUrl = process.env.REACT_APP_BASE_URL;
 
 
 //  SABSE ZAROORI: Axios ko har request me cookies handle karne ki permission dein
@@ -25,6 +30,9 @@ function App()
    const [loading, setLoading] = useState(true);
    const [user, setUser] = useState(null);
    const [userPost,setUserPost] = useState(null);
+
+   console.log("user",user)
+   console.log("user path",window.location.pathname)
    
 
    
@@ -32,8 +40,9 @@ function App()
     { 
                  
         
-        try{
-                 const signUpResponce = await axios.post("http://localhost:8080/auth/signup",data,
+        try{ 
+            
+                 const signUpResponce = await axios.post(`${baseUrl}/auth/signup`,data,
                                 { headers: { "Content-Type": "application/json" }  });
                   
                                 
@@ -42,6 +51,7 @@ function App()
                   
         
            }  catch(error){  console.log("signupp api call nhi huaa")
+                       
                             const errorMsg = error.response?.data?.massage
                             setLoading(false)
                             return{success:false,message:errorMsg}
@@ -55,7 +65,7 @@ function App()
            
        try {
           
-                const loginResponse = await axios.post("http://localhost:8080/auth/login", data, {
+                const loginResponse = await axios.post(`${baseUrl}/auth/login`, data, {
                                 headers: { "Content-Type": "application/json"  } });
 
            console.log("Backend Response:", loginResponse.data);
@@ -79,7 +89,7 @@ function App()
    useEffect(() => {
        async function checkAuthentication() {
            try {
-               const r = await axios.get("http://localhost:8080/auth/validate-token-or-profile");
+               const r = await axios.get(`${baseUrl}/auth/validate-token-or-profile`);
                
                 console.log(r)
                setIsLoggedIn(true);
@@ -109,7 +119,7 @@ function App()
     setLoading(true); 
     try {
         
-        const response = await axios.post("http://localhost:8080/auth/logout");
+        const response = await axios.post(`${baseUrl}/auth/logout`);
         console.log(response.data.message);
         setIsLoggedIn(false); 
     } catch (error) {
@@ -122,7 +132,7 @@ function App()
 
     async function userData()
     {
-          try { const response = await axios.get("http://localhost:8080/user")
+          try { const response = await axios.get(`${baseUrl}/user`)
                 setUser(response.data)
                 allPosts()
             
@@ -138,7 +148,7 @@ function App()
 
     async function updateData(data)
     {
-          try { const response = await axios.put("http://localhost:8080/user" , data , {
+          try { const response = await axios.put(`${baseUrl}/user` , data , {
                                 headers: { "Content-Type" : "application/json"  } })
 
                 setUser(response.data)
@@ -166,7 +176,7 @@ function App()
 
     try {
         // 3. API hit karte waqt header badal diya
-        const response = await axios.post("http://localhost:8080/posts/core", formData, {
+        const response = await axios.post(`${baseUrl}/posts/core`, formData, {
             headers: {
                 // 🎯 YAHAN BATA DIYA KI MULTIPART DATA HAI (JSON + FILE)
                 "Content-Type": "multipart/form-data"
@@ -187,7 +197,7 @@ function App()
    
     try {
         
-        const response = await axios.get("http://localhost:8080/posts/core/allposts");
+        const response = await axios.get(`${baseUrl}/posts/core/allposts`);
 
         setUserPost(response.data);
 
@@ -229,7 +239,10 @@ function App()
                           <Route path="/my-network" element={<MyNetwork />} />
                           <Route path="/notifications" element={<Notifications />} />
                           <Route path="/me" element={<Me user={user} updateData={updateData} createPost={createPost} userPost={userPost}/>} />
-                  </Route>
+                          {/* <Route path="/user/:id" element={<SearchUser />} /> */}
+
+                          <Route path="/user/:id" element={<UserRoutWrapper currentUser={user?.slugPublicId} />} />
+                          </Route>
 
              
               <Route path="*" element={<NotFound />} />
