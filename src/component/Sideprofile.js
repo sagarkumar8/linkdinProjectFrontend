@@ -7,10 +7,10 @@ import profileImage from "../constence/images.jpeg"
     return <div className="border-2 rounded-md shadow-md bg-white">
         <div className="  h-[100px] relative">
             <div className=" h-[50px]">
-                <img src={props?.user || defaultCover} className="h-full w-full object-cover "></img>
+                <img src={props?.user || defaultCover} alt="profile cover" className="h-full w-full object-cover "></img>
             </div>
              <div className="h-[70px] w-[70px]  rounded-full absolute bottom-0 left-2 bg-white">
-                <img src={props?.user || profileImage} className="object-cover h-full w-full rounded-full p-[2px]"></img>
+                <img src={props?.user || profileImage} alt="user profile" className="object-cover h-full w-full rounded-full p-[2px]"></img>
              </div>
         </div>
         <div className="p-3 mb-3 ">

@@ -74,11 +74,13 @@ const Home = (props)=>{
                <div className="w-full flex flex-col gap-5 ">
 
                         {   homePost.map((post)=>{ let user;
-                                                    {    post.creatorName==="SELF"? user={name:props.user.name,headline:props.user.headline,profilePictureUrl:props.user.profilePictureUrl,slugPublicId:props.user.slugPublicId }:
+                                                    if  ( post.creatorName==="SELF")
+                                                         user={name:props.user.name,headline:props.user.headline,profilePictureUrl:props.user.profilePictureUrl,slugPublicId:props.user.slugPublicId }
+                                                        else
                                                         user={name:post.creatorName,headline:post.creatorHeadline,profilePictureUrl:post.creatorProfilePictureUrl,slugPublicId:post.creatorPublicId}
-                                                    }
+                                                    
                                                     const   postData={content:post.content,postFileUrl:post.postFileUrl,id:post.id ,postLikedByMe:post.postLikedByMe}
-                                                    return <Post user={user} postData={postData}></Post>
+                                                    return <Post key = {post.id} user={user} postData={postData}></Post>
 
                                                     })
 

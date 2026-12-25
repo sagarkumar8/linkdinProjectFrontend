@@ -1,6 +1,5 @@
 
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import Profile from "./Profile";
 import CreatePostSection from "./CreatePostSection";
 import Post from "./Post"

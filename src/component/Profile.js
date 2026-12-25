@@ -149,10 +149,10 @@ return (
     <div>
         <div className="relative w-full  rounded-md shadow-md bg-white">
             <div className="h-[12rem] w-full border-2">
-               <img src={props.user.conerPhotoUrl || defaultCover} className="h-full w-full object-cover "></img>
+               <img src={props.user.conerPhotoUrl || defaultCover} alt="profile cover" className="h-full w-full object-cover "></img>
             </div>
             <div className="profile-image w-[170px] absolute bottom-[160px] left-5  rounded-full bg-gray-50">
-                <img src={props.user.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full p-1"></img>
+                <img src={props.user.profilePictureUrl || profileImage} alt="user profile" className="object-cover h-full w-full rounded-full p-1"></img>
 
             </div>
             <div className="h-[6rem]  flex justify-end items-center ">

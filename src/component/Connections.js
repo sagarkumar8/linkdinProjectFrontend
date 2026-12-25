@@ -43,7 +43,7 @@ const [isRequested, setIsRequested] = useState(props.person.isRequested || false
           <div className="flex flex-col justify-center items-center gap-1 ">
 
              <div className="h-[90px] w-[90px] border-2 rounded-full ">
-            <img></img>
+            
             </div>
             <div className="w-full h-[100px] flex flex-col gap-1 justify-start items-center  ">
                <h2 className="text-xl font-bold">{props.person.name}</h2>

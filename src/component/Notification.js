@@ -8,7 +8,7 @@ function Notification (props)
       <div className="w-full   ">
         <div className="p-3 w-full flex items-start justify-center gap-3 border-b-2 ">
             <div className="w-[50px] h-[50px] border-2 rounded-full">
-                <img src={props.notification.senderPhotoUrl || profileImage  } className="h-full w-full object-cover rounded-full "></img>
+                <img src={props.notification.senderPhotoUrl || profileImage  } alt="notification sender" className="h-full w-full object-cover rounded-full "></img>
 
             </div >
 

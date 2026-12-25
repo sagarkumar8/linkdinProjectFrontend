@@ -1,7 +1,6 @@
 
-import React from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Navigate } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
+
 import { FaSearch } from "react-icons/fa";
 import { IoHomeSharp } from "react-icons/io5";
 import { FaUserFriends } from "react-icons/fa";
@@ -37,7 +36,7 @@ function MainHeader(props) {
           <li><NavLink to="/"><div className=" flex flex-col justify-center items-center w-full h-full"><span className='text-2xl'>< IoHomeSharp /></span> <span className="text-[13px] hidden md:block">Home</span></div></NavLink></li>
           <li><NavLink to="/my-network"><div className=" flex flex-col justify-center items-center "><span className='text-2xl'><FaUserFriends /></span><span className="text-[13px] hidden md:block ">Network</span></div></NavLink></li>
           <li><NavLink to="/notifications"><div className=" flex flex-col justify-center items-center" ><span className='text-2xl'><IoNotifications /></span><span className="text-[13px] hidden md:block">Notification</span></div></NavLink></li>
-          <li><NavLink to="/me"><div className='flex  flex-col items-center'><span className='w-6 h-6 rounded-full block '><img src={props.user?.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full  "></img></span> <span className='text-[13px] hidden md:block'>Me</span></div></NavLink></li>
+          <li><NavLink to="/me"><div className='flex  flex-col items-center'><span className='w-6 h-6 rounded-full block '><img src={props.user?.profilePictureUrl || profileImage} alt='profile' className="object-cover h-full w-full rounded-full  "></img></span> <span className='text-[13px] hidden md:block'>Me</span></div></NavLink></li>
           <li><button className="blue-btn text-sm" onClick={handleLogout}>Log Out</button></li>
         </ul>
 

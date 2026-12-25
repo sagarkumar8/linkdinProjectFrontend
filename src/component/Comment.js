@@ -10,7 +10,7 @@ function Comment(props)
             
            <Link to={`user/${props.commentData?.userDto?.slugUserPublicId}`}>
             <div className="w-[40px] h-[40px] border-2 rounded-full">
-               <img src={props?.commentData?.userDto?.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full "></img>
+               <img src={props?.commentData?.userDto?.profilePictureUrl || profileImage} alt="comment another profile" className="object-cover h-full w-full rounded-full "></img>
             </div>
             </Link>
             

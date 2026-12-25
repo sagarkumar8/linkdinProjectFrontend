@@ -43,11 +43,11 @@ function SearchUser(props)
                 <div className="relative w-full border-2 rounded-md shadow-md bg-white">
                         <div className="h-[300px] border-2"> 
                             <div className="h-[12rem] w-full border-2">
-                            <img src={searchUser?.conerPhotoUrl || defaultCover} className="h-full w-full object-cover "></img>
+                            <img src={searchUser?.conerPhotoUrl || defaultCover} alt="user profile" className="h-full w-full object-cover "></img>
                             </div>
                         </div>
                         <div className="  profile-image bg-gray-50">
-                            <img src={searchUser?.profilePictureUrl || profileImage} className=" object-cover h-full w-full rounded-full p-1"></img>
+                            <img src={searchUser?.profilePictureUrl || profileImage} alt="profile cover" className=" object-cover h-full w-full rounded-full p-1"></img>
                         </div>
                     
                          <div className="flex flex-col gap-[2px] p-5">

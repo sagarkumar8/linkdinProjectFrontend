@@ -1,8 +1,8 @@
 
 
 import React, { useState } from "react";
-import { Await, useNavigate } from "react-router-dom";
-import Signup from "./Signup";
+import { useNavigate } from "react-router-dom";
+
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
@@ -76,7 +76,7 @@ function Login (props)
 
         function changeHandler(event)
         {
-            const {name,value,type}=event.target;
+            const {name,value}=event.target;
 
             setLoginData(prevLoginData =>{
                 return{

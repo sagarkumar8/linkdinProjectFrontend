@@ -130,7 +130,7 @@ async function commentSubmit(e)
            
             <div className="  gap-2  inline-flex p-3">
                             <div className="h-[50px] w-[50px] border-2 rounded-full ">
-                                <img src={props.user.profilePictureUrl || profileImage} className="object-cover h-full w-full rounded-full "></img>
+                                <img src={props.user.profilePictureUrl || profileImage} alt="author profile" className="object-cover h-full w-full rounded-full "></img>
                             </div>
                             <div className="  w-[70%]" >
                                 <span className="text-xl font-semibold "> {props.user?.name}</span>
@@ -159,7 +159,7 @@ async function commentSubmit(e)
                                 <div className=" flex justify-center items-center w-full  max-h-[450px] border-2"
                                     >
                                         <img src={props.postData.postFileUrl}
-                                        alt="Post Image"
+                                        alt="Post"
                                         className=" w-full h-full  object-center object-contain block"
                                         ></img>
                             
@@ -199,7 +199,7 @@ async function commentSubmit(e)
          <div className=" p-1"> 
             <form className=" flex gap-3 justify-center " onSubmit={commentSubmit}>
                 <div className="h-[40px] w-[40px] border-2 rounded-full">
-                    <img src={profileImage} className="object-cover h-full w-full rounded-full "></img>
+                    <img src={profileImage} alt=" your profile" className="object-cover h-full w-full rounded-full "></img>
                 </div>
                 <div className=" flex p-1 flex-col w-[90%] border-2 border-gray-400 rounded-3xl  ">
                     <textarea 

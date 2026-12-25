@@ -13,7 +13,6 @@ import axios from 'axios'
 import MyNetwork from './component/MyNetwork';
 import Notifications from './component/Notifications';
 import UserRoutWrapper from './component/UserRoutWrapper';
-import { clear } from '@testing-library/user-event/dist/clear';
 
 
 const baseUrl = process.env.REACT_APP_BASE_URL;
@@ -102,6 +101,7 @@ function App()
        }
        
        checkAuthentication();
+       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, []);
 
 

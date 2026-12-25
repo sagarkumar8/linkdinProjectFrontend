@@ -1,6 +1,4 @@
 import React, { useRef, useState } from "react"
-import { GiHomeGarage } from "react-icons/gi";
-import { Form } from "react-router-dom";
 import { RxCross2 } from "react-icons/rx";
 import { useEffect } from "react";
 
