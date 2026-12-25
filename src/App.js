@@ -1,11 +1,10 @@
-import logo from './logo.svg';
+
 import {Routes,Route} from 'react-router-dom'
 import { Navigate } from 'react-router-dom';
 import Login from './component/Login';
 import { useState } from 'react';
 import MainHeader from './component/MainHeader';
 import Home from './component/Home';
-import Support from './component/MyNetwork';
 import Me from './component/Me';
 import NotFound from './component/NotFound';
 import Signup from './component/Signup';
@@ -13,8 +12,8 @@ import { useEffect } from 'react';
 import axios from 'axios'
 import MyNetwork from './component/MyNetwork';
 import Notifications from './component/Notifications';
-import SearchUser from './component/SearchUser';
 import UserRoutWrapper from './component/UserRoutWrapper';
+import { clear } from '@testing-library/user-event/dist/clear';
 
 
 const baseUrl = process.env.REACT_APP_BASE_URL;
@@ -42,7 +41,7 @@ function App()
         
         try{ 
             
-                 const signUpResponce = await axios.post(`${baseUrl}/auth/signup`,data,
+                  await axios.post(`${baseUrl}/auth/signup`,data,
                                 { headers: { "Content-Type": "application/json" }  });
                   
                                 
